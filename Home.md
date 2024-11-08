@@ -94,6 +94,9 @@ void loop() {
   delay(1000); // Espera un segundo antes de la próxima solicitud
 }
 ```
+### Explicacion Funcionamiento
+Este código configura un ESP32 como dispositivo "Master" en una comunicación I2C, permitiendo la solicitud de datos de temperatura a un dispositivo "Slave". Se definen constantes como I2C_ADDRESS (0x08), que representa la dirección del Slave, LED_PIN (pin 18), que controla un LED que se enciende si la temperatura supera un umbral, y TEMP_THRESHOLD (30°C), que establece el límite de temperatura. En la función setup(), se inicializa la comunicación I2C, se configura el pin del LED como salida y se inicia la comunicación serial para monitoreo. En el bucle principal (loop()), el Master solicita la temperatura al Slave, verifica si hay datos disponibles, los lee e imprime en el puerto serial. Si la temperatura excede el umbral, el LED se enciende; de lo contrario, se apaga. Se introduce un retraso de un segundo entre solicitudes para evitar la saturación de datos.
+
 ## Codigo Slave ESP32 I2C
 
 ```cpp
@@ -127,6 +130,9 @@ void requestEvent() {
   Serial.println(tempData);
 }
 ```
+### Explicacion Funcionamiento
+Este código configura otro ESP32 como dispositivo "Slave" en la comunicación I2C, respondiendo a las solicitudes del Master. Se definen la dirección I2C (I2C_ADDRESS, 0x08) y el pin analógico (TEMP_SENSOR_PIN) donde se conecta el sensor de temperatura (como el LM35). En la función setup(), se establece el ESP32 como Slave y se asigna la función requestEvent() para manejar las solicitudes del Master. En el bucle principal, se introduce un retraso de un segundo para limitar la frecuencia de lectura del sensor. La función requestEvent() lee el valor del sensor, lo convierte a voltaje y luego a temperatura en °C. Este valor se envía al Master a través de Wire.write(), y se imprime en el puerto serial para monitoreo, permitiendo verificar la temperatura enviada.
+
 ## Codigo Conexion ThingSpeak
 
 ```python
@@ -173,6 +179,9 @@ while True:
         else:
             print("Mensaje ignorado: No contiene un valor numérico válido")
 ```
+### Explicacion Funcionamiento
+Este script en Python permite la conexión y envío de datos de temperatura desde el ESP32 Master a la plataforma ThingSpeak. Se establece una conexión serial en el puerto COM3 a 115200 bps, asegurando que coincida con el puerto del ESP32. Después de un breve retraso para estabilizar la conexión, se define la clave API y la URL de ThingSpeak para autenticar y enviar datos. En la función enviar_a_thingspeak(), se prepara un payload con la temperatura y se realiza una solicitud HTTP POST. Si la solicitud es exitosa, se imprime un mensaje de confirmación; si falla, se muestra el código de error. En el bucle principal, se verifica si hay datos disponibles en el puerto serial, se leen y decodifican. Si se encuentra un número en el mensaje, se convierte a float y se envía a ThingSpeak, permitiendo la visualización remota de la temperatura.
+
 # 4. Resultados de Pruebas
 
 # 5. Conclusiones y Mejoras Futuras
