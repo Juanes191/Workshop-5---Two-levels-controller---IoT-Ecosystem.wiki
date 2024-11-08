@@ -93,7 +93,7 @@ void loop() {
   
   delay(1000); // Espera un segundo antes de la próxima solicitud
 }
-
+```
 ## Codigo Slave ESP32 I2C
 
 ```cpp
@@ -126,7 +126,7 @@ void requestEvent() {
   Serial.print("Temperature Sent: ");
   Serial.println(tempData);
 }
-
+```
 ## Codigo Conexion ThingSpeak
 
 ```python
@@ -172,7 +172,7 @@ while True:
             enviar_a_thingspeak(temperatura)
         else:
             print("Mensaje ignorado: No contiene un valor numérico válido")
-
+```
 # 4. Resultados de Pruebas
 
 # 5. Conclusiones y Mejoras Futuras
