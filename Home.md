@@ -64,6 +64,7 @@ Cuando se decide detener el sistema, se ejecuta la acción de detener el sistema
 ## Codigo Slave ESP32 I2C
 
 ## Codigo Conexion ThingSpeak
+Python
 ```python
 import serial
 import time
