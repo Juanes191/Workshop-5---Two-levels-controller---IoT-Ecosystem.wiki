@@ -183,7 +183,31 @@ while True:
 Este script en Python permite la conexión y envío de datos de temperatura desde el ESP32 Master a la plataforma ThingSpeak. Se establece una conexión serial en el puerto COM3 a 115200 bps, asegurando que coincida con el puerto del ESP32. Después de un breve retraso para estabilizar la conexión, se define la clave API y la URL de ThingSpeak para autenticar y enviar datos. En la función enviar_a_thingspeak(), se prepara un payload con la temperatura y se realiza una solicitud HTTP POST. Si la solicitud es exitosa, se imprime un mensaje de confirmación; si falla, se muestra el código de error. En el bucle principal, se verifica si hay datos disponibles en el puerto serial, se leen y decodifican. Si se encuentra un número en el mensaje, se convierte a float y se envía a ThingSpeak, permitiendo la visualización remota de la temperatura.
 
 # 4. Resultados de Pruebas
+## Ensamblaje
 
-# 5. Conclusiones y Mejoras Futuras
+## ThingSpeak
+
+## Funcionamiento
+# 5. Conclusiones y Posibles Mejoras
+## Conclusiones
+En el desarrollo de este proyecto de monitoreo de temperatura con el ESP32, el sistema I2C y la integración con ThingSpeak, enfrentamos diversos retos, pero al final conseguimos implementar correctamente el prototipo.
+
+Uno de los principales problemas que enfrentamos fue la configuración del ESP32 con el IDE de Arduino. Tuvimos dificultades al trabajar con las bibliotecas necesarias para el ESP32, ya que no eran totalmente compatibles desde el inicio. Esto generó errores en la compilación y en la carga del código al dispositivo. Además, tuvimos que realizar varias modificaciones en las configuraciones para poder compilar y cargar el código correctamente.
+
+Otro inconveniente importante fue la detección del ESP32 por parte de la computadora. Al principio, el puerto no se detectaba correctamente, ya que no teníamos instalados los controladores necesarios. Esto retrasó el proceso considerablemente, pero una vez que instalamos los drivers adecuados, la detección fue exitosa.
+
+En cuanto al código Python utilizado para enviar los datos a ThingSpeak, también enfrentamos problemas relacionados con el formato de los mensajes. Inicialmente, el mensaje enviado desde el ESP32 no era aceptado por ThingSpeak debido a un formato incorrecto. Esto nos llevó a realizar modificaciones en el código Python, específicamente en la parte que lee los mensajes del serial. Decidimos implementar una búsqueda de números en los mensajes recibidos, lo que permitió extraer la temperatura correctamente y enviarla a ThingSpeak sin problemas.
+
+Además, experimentamos un inconveniente adicional al usar el panel serial del IDE de Arduino. Cuando teníamos el panel serial abierto y al mismo tiempo ejecutábamos el script de Python, no podíamos acceder al puerto, ya que este estaba en uso. Esto nos llevó a cerrar el panel serial cada vez que necesitábamos ejecutar el script Python, lo cual nos permitió finalmente recibir y procesar los datos correctamente.
+
+A pesar de estos obstáculos, logramos completar el proyecto con éxito. Logramos montar y conectar el circuito correctamente utilizando I2C para la comunicación entre el ESP32 y el sensor de temperatura, registrando las lecturas de temperatura con precisión. Finalmente, logramos integrar el sistema con ThingSpeak, creando un canal donde se mostraron tanto las lecturas en tiempo real como los históricos, lo cual nos permitió tener un dashboard funcional para supervisar el sistema a distancia.
+## Posibles Mejoras:
+1. Optimización del manejo de excepciones en Python: Si bien implementamos una verificación para el formato del mensaje, el manejo de excepciones en el código Python podría mejorarse. Por ejemplo, si la conexión a ThingSpeak falla debido a problemas de red, el código podría intentar reconectar automáticamente en lugar de simplemente mostrar un error. Esto aseguraría que los datos se envíen incluso en caso de problemas temporales de red.
+
+2. Mejorar la interfaz de usuario en ThingSpeak: Si bien el dashboard de ThingSpeak muestra las lecturas en tiempo real, se podría mejorar la visualización de los datos añadiendo alertas visuales más claras cuando la temperatura supera los 30°C. También se podría integrar un gráfico de tendencias que muestre cómo la temperatura ha cambiado a lo largo del tiempo, mejorando así la experiencia del usuario y facilitando el análisis de los datos históricos.
+
+3. Optimización de la comunicación serial: En lugar de usar el panel serial del IDE de Arduino, que causaba conflictos con el script Python, se podría utilizar otro puerto de comunicación, como el puerto UDP o TCP, para enviar los datos al servidor de ThingSpeak, eliminando la necesidad de un puerto serial. Esto permitiría una mayor flexibilidad en el uso de los puertos y evitaría los conflictos de acceso al puerto.
+
+4. Monitoreo de condiciones adicionales: Se podrían agregar sensores adicionales al sistema para monitorear otras condiciones del ambiente, como la humedad, la calidad del aire o el nivel de luz. Esto ampliaría la funcionalidad del sistema y permitiría una supervisión más completa de las condiciones ambientales en el hogar.
 
 # 6. Referencias
