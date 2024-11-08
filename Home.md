@@ -23,6 +23,39 @@ El IoT se utiliza para extender la funcionalidad del sistema, permitiendo la sup
 Los usuarios podrán acceder a la plataforma ThingSpeak desde cualquier dispositivo con acceso a internet para verificar el estado del sistema y revisar los datos históricos.
 
 # 2. Diagrama de Actividades del Sistema
+## Diagrama De Actividades De La Funcionalidad Del Sistema
+![Diagrama De Actividades](https://github.com/user-attachments/assets/2364673b-81ea-45a6-81ce-074cb3eca50d)
+El diagrama de actividades representa el flujo de trabajo del sistema de monitoreo de temperatura y alertas, destacando las interacciones entre el controlador y el periférico. A continuación se detalla cada parte del diagrama:
+
+1. Inicio:
+El sistema se inicia y se configura la comunicación I2C, que es esencial para la comunicación entre el controlador y el dispositivo periférico.
+
+2. Controlador:
+Esperar Datos del Periférico: El controlador entra en un estado de espera, listo para recibir datos del sensor de temperatura.
+3. Ciclo de Monitoreo:
+* Periférico:
+  Capturar Temperatura (TMP36/LM35): El sensor periférico mide la temperatura en intervalos de 1 segundo.
+  Enviar Datos al Controlador: Una vez capturada, la temperatura se envía al controlador a través de la 
+  comunicación I2C.
+
+4. Verificación de Temperatura:
+* Recibir Datos de Temperatura: El controlador recibe los datos de temperatura del periférico.
+* Verificar Temperatura: Se evalúa si la temperatura recibida excede los 30°C.
+  * Si la temperatura es mayor a 30°C:
+    Activar LED: Se activa un LED como señal visual de alerta.
+    Enviar Alerta a ThingSpeak: Se envía una alerta al panel de control en ThingSpeak para notificar sobre la 
+    temperatura elevada.
+  * Si la temperatura no supera los 30°C:
+    No hacer nada: No se toman acciones adicionales.
+
+5. Actualizar el Panel de Control:
+* Independientemente del resultado de la verificación, el controlador actualiza el panel de control en ThingSpeak con la temperatura actual y cualquier alerta relevante.
+
+6. Repetición:
+* El proceso se repite mientras el sistema esté activo, garantizando un monitoreo continuo de la temperatura.
+
+* Fin:
+Cuando se decide detener el sistema, se ejecuta la acción de detener el sistema, finalizando el proceso en este caso Crt+C para el visual y el circuito en si desconectarlo de la fuente de alimentacion.
 
 # 3. Documentación Códigos
 
