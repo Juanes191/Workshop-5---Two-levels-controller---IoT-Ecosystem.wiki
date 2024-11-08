@@ -59,6 +59,55 @@ Cuando se decide detener el sistema, se ejecuta la acción de detener el sistema
 
 # 3. Documentación Códigos
 
+## Codigo Master ESP32 I2C
+
+## Codigo Slave ESP32 I2C
+
+## Codigo Conexion ThingSpeak
+```python
+import serial
+import time
+import requests
+import re
+
+ser = serial.Serial('COM3', 115200)  # Asegúrate de que 'COM3' corresponda a tu puerto serial
+time.sleep(2)
+
+API_KEY = 'DHQALIZA7OCDH79Y'
+THINGSPEAK_URL = 'https://api.thingspeak.com/update'
+
+
+def enviar_a_thingspeak(temperatura):
+    payload = {
+        'api_key': API_KEY,
+        'field1': temperatura
+    }
+    try:
+        response = requests.post(THINGSPEAK_URL, data=payload)
+        if response.status_code == 200:
+            print("Datos enviados a ThingSpeak correctamente")
+        else:
+            print("Error al enviar datos a ThingSpeak:", response.status_code)
+    except Exception as e:
+        print("Error de conexión:", e)
+
+
+while True:
+    if ser.in_waiting > 0:
+        mensaje = ser.readline().decode('utf-8', errors='ignore').strip()
+
+        # Mostrar el mensaje recibido para depuración
+        print(f"Mensaje recibido: {mensaje}")
+
+        # Buscar un número en el mensaje usando una expresión regular
+        match = re.search(r'\b\d+\b', mensaje)
+        if match:
+            temperatura = float(match.group())  # Extraer el número encontrado
+            print(f"Temperatura actual: {temperatura} °C")
+            enviar_a_thingspeak(temperatura)
+        else:
+            print("Mensaje ignorado: No contiene un valor numérico válido")
+
 # 4. Resultados de Pruebas
 
 # 5. Conclusiones y Mejoras Futuras
