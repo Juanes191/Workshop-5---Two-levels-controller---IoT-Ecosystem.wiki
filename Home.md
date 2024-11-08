@@ -182,12 +182,52 @@ while True:
 ### Explicacion Funcionamiento
 Este script en Python permite la conexión y envío de datos de temperatura desde el ESP32 Master a la plataforma ThingSpeak. Se establece una conexión serial en el puerto COM3 a 115200 bps, asegurando que coincida con el puerto del ESP32. Después de un breve retraso para estabilizar la conexión, se define la clave API y la URL de ThingSpeak para autenticar y enviar datos. En la función enviar_a_thingspeak(), se prepara un payload con la temperatura y se realiza una solicitud HTTP POST. Si la solicitud es exitosa, se imprime un mensaje de confirmación; si falla, se muestra el código de error. En el bucle principal, se verifica si hay datos disponibles en el puerto serial, se leen y decodifican. Si se encuentra un número en el mensaje, se convierte a float y se envía a ThingSpeak, permitiendo la visualización remota de la temperatura.
 
-# 4. Resultados de Pruebas
+# 4. Resultados
+
 ## Ensamblaje
+### Imagen Montaje Circuito
+![Montaje](https://github.com/user-attachments/assets/61bdc929-6866-4bb4-b211-97b3beaabe16)
+
+Para este sistema de monitoreo y alerta de temperatura, el montaje incluye los siguientes componentes:
+
+* Dos ESP32 DEV KIT: Uno de los ESP32 actúa como dispositivo master y el otro como slave. El slave se encarga de medir la temperatura utilizando el sensor y envía los datos al master mediante comunicación I2C. El master, a su vez, procesa estos datos para enviar alertas a ThingSpeak.
+* Sensor de Temperatura LM35: Este sensor analógico mide la temperatura ambiental en grados Celsius. Está conectado al ESP32 slave, que lee la señal analógica y convierte esta señal en un valor de temperatura.
+* LED: El LED funciona como un indicador visual de alerta. El master activa el LED cuando la temperatura medida por el sensor supera los 30°C, lo cual indica una condición de alerta.
+* Protoboard: Todos los componentes están montados en la protoboard para facilitar el circuito y las conexiones necesarias entre los dispositivos.
+* Cables de Conexión: Estos cables se utilizan para conectar cada componente en la protoboard y establecer la comunicación I2C entre el master y el slave.
 
 ## ThingSpeak
+### Imagen Pestaña General ThingSpeak
+![Imagen TSpeak ](https://github.com/user-attachments/assets/4f1e1292-bee2-4b4c-a018-dab3081e4f1e)
+
+En la plataforma ThingSpeak, se ha configurado un Channel para almacenar y visualizar en tiempo real los datos de temperatura enviados por el sistema. El Channel incluye un dashboard que muestra:
+
+* Gráfica de Temperatura vs. Fecha: Los datos de temperatura se grafican en el eje Y, mientras que el tiempo y la fecha en que se registran las mediciones se representan en el eje X. Esto permite un seguimiento histórico y en tiempo real de la temperatura.
+
+Esta configuración en ThingSpeak proporciona una visión clara de cómo varía la temperatura y cuándo se activan los eventos de alerta (temperaturas mayores o iguales a 30°C).
 
 ## Funcionamiento
+### Imagen Funcionamiento Alerta +30 Grados
+![Funcionamiento30GradosMontaje](https://github.com/user-attachments/assets/de6ae324-ba94-441c-8163-489da6518a31)
+
+Esta imagen representa el comportamiento físico del sistema en el montaje, donde el LED se activa en tiempo real al superar el umbral de temperatura, simulando un sistema de alerta.
+
+* Condición de activación: El LED se enciende cuando el ESP32 slave registra una temperatura de 30°C o superior, y envía esta información al ESP32 master mediante comunicación I2C.
+* Proceso: El ESP32 master verifica el valor recibido y, al detectar que la temperatura supera el umbral de 30°C, enciende el LED para indicar visualmente que la temperatura ha alcanzado un nivel crítico.
+* Propósito del LED: Este LED sirve como indicador de alerta inmediato, permitiendo a cualquier persona cerca del dispositivo ver que se ha superado el límite de temperatura sin necesidad de ver el dashboard en ThingSpeak.
+
+### Imagen Grafica Datos De Temperatura ThingSpeak
+![ImagenGraficaTSpeak](https://github.com/user-attachments/assets/bfb8a906-13e9-4a04-9566-e21a156701bd)
+
+Esta imagen muestra cómo el sistema no solo actúa localmente, activando el LED en el montaje, sino también en el entorno de la nube. ThingSpeak almacena y visualiza cada cambio, facilitando el análisis remoto y permitiendo que el usuario observe patrones de temperatura y posibles alertas de sobrecalentamiento desde cualquier dispositivo con acceso a internet.
+
+* Ejes de la gráfica:
+    El eje Y muestra los valores de temperatura en grados Celsius.
+    El eje X representa la fecha y hora en que cada temperatura fue registrada, lo que permite ver 
+    la evolución de la temperatura a lo largo del tiempo.
+* Función del Dashboard: ThingSpeak actualiza la gráfica en tiempo real, permitiendo ver tanto los valores normales de temperatura como las condiciones críticas (cuando la temperatura es igual o superior a 30°C).
+* Alertas visuales: En la gráfica, se pueden identificar los puntos en los que la temperatura excede el umbral establecido. Estos picos en el gráfico reflejan los momentos en que el LED se encendió en el montaje.
+
 # 5. Conclusiones y Posibles Mejoras
 ## Conclusiones
 En el desarrollo de este proyecto de monitoreo de temperatura con el ESP32, el sistema I2C y la integración con ThingSpeak, enfrentamos diversos retos, pero al final conseguimos implementar correctamente el prototipo.
