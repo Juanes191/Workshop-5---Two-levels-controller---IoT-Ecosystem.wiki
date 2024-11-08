@@ -61,10 +61,74 @@ Cuando se decide detener el sistema, se ejecuta la acción de detener el sistema
 
 ## Codigo Master ESP32 I2C
 
+```cpp
+#include <Wire.h>
+
+#define I2C_ADDRESS 0x08 // Dirección I2C del Slave
+#define LED_PIN 18       // Pin del LED para la señal de temperatura alta
+#define TEMP_THRESHOLD 30 // Umbral de temperatura en °C
+
+void setup() {
+  Wire.begin(21, 22); // Inicializar como Master con SDA en D21 y SCL en D22
+  pinMode(LED_PIN, OUTPUT); // Configura el pin del LED como salida
+  Serial.begin(115200); // Iniciar comunicación serial para monitoreo
+}
+
+void loop() {
+  Wire.requestFrom(I2C_ADDRESS, 1); // Solicita 1 byte (temperatura) del slave
+  
+  if (Wire.available()) {
+    int temperature = Wire.read(); // Leer la temperatura como entero
+    
+    // Enviar solo el valor numérico de la t                                                                                                                   emperatura por Serial
+    Serial.println(temperature);
+    
+    // Si la temperatura es mayor al umbral, enciende el LED
+    if (temperature > TEMP_THRESHOLD) {
+      digitalWrite(LED_PIN, HIGH);
+    } else {
+      digitalWrite(LED_PIN, LOW);
+    }
+  }
+  
+  delay(1000); // Espera un segundo antes de la próxima solicitud
+}
+
 ## Codigo Slave ESP32 I2C
 
+```cpp
+#include <Wire.h>
+
+#define I2C_ADDRESS 0x08 // Dirección I2C del dispositivo Slave
+#define TEMP_SENSOR_PIN 2 // Pin de entrada analógica donde está conectado el LM35
+
+void setup() {
+  Wire.begin(I2C_ADDRESS); // Iniciar como Slave con la dirección especificada
+  Wire.onRequest(requestEvent); // Configura la función que responde a solicitudes del master
+  Serial.begin(115200); // Iniciar comunicación serial para monitoreo
+}
+
+void loop() {
+  delay(1000); // Tomar la lectura cada segundo
+}
+
+// Función de manejo de solicitudes del master
+void requestEvent() {
+  // Leer el sensor de temperatura
+  int sensorValue = analogRead(TEMP_SENSOR_PIN);
+  float voltage = sensorValue * (3.3 / 4095.0); // Conversión de ADC a voltaje (3.3V para ESP32)
+  float temperatureC = voltage * 100.0; // Conversión a °C para LM35 (10 mV/°C)
+  
+  // Enviar la temperatura como un entero al master
+  int tempData = (int)temperatureC; // Convertir a entero para enviar
+  Wire.write(tempData);
+  
+  Serial.print("Temperature Sent: ");
+  Serial.println(tempData);
+}
+
 ## Codigo Conexion ThingSpeak
-Python
+
 ```python
 import serial
 import time
