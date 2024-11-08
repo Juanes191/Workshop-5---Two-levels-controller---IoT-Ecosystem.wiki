@@ -211,3 +211,12 @@ A pesar de estos obstáculos, logramos completar el proyecto con éxito. Logramo
 4. Monitoreo de condiciones adicionales: Se podrían agregar sensores adicionales al sistema para monitorear otras condiciones del ambiente, como la humedad, la calidad del aire o el nivel de luz. Esto ampliaría la funcionalidad del sistema y permitiría una supervisión más completa de las condiciones ambientales en el hogar.
 
 # 6. Referencias
+* Lucidchart, "Diagrama de actividades UML: Guía completa para su creación," Lucidchart, [en línea]. Disponible en: https://www.lucidchart.com/pages/es/tutorial-diagrama-de-actividades-uml.
+
+* Freenove, "Freenove Ultimate Starter Kit for ESP32: C Tutorial," GitHub, [en línea]. Disponible en: https://github.com/Freenove/Freenove_Ultimate_Starter_Kit_for_ESP32/blob/master/C/C_Tutorial.pdf.
+
+* OpenAI, "Methodology Assistance," ChatGPT, [en línea]. Disponible en: https://chat.openai.com/. 
+
+* Freenove, "How to Use ESP32 with Arduino IDE," YouTube, 2020. [Video en línea]. Disponible en: https://www.youtube.com/watch?v=CvzkFdr93q4&t=213s.
+
+* Freenove, "ESP32 Tutorial for Beginners," YouTube, 2020. [Video en línea]. Disponible en: https://www.youtube.com/watch?v=CD8VJl27n94.
